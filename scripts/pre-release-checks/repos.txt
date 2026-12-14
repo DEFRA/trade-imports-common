@@ -1,0 +1,23 @@
+# Repositories for check-unexpected-commits.sh, one per line.
+# Accepts full URLs (https or ssh) or GitHub shorthand OWNER/REPO.
+# Blank lines and lines starting with # are ignored.
+#
+# Examples:
+#   https://github.com/DEFRA/some-repo.git
+#   git@github.com:DEFRA/another-repo.git
+#   DEFRA/yet-another-repo
+
+git@github.com:DEFRA/btms-portal-frontend.git
+git@github.com:DEFRA/btms-gateway.git
+git@github.com:DEFRA/trade-imports-processor.git
+git@github.com:DEFRA/trade-imports-data-api.git
+git@github.com:DEFRA/trade-imports-decision-deriver.git
+git@github.com:DEFRA/trade-imports-reporting-api.git
+
+git@github.com:DEFRA/trade-imports-gmr-finder.git
+git@github.com:DEFRA/trade-imports-gmr-processor.git
+git@github.com:DEFRA/pha-import-notifications.git
+
+git@github.com:DEFRA/trade-gateway.git
+git@github.com:DEFRA/trade-gateway-publisher.git
+git@github.com:DEFRA/trade-imports-quantity-mgmt.git
