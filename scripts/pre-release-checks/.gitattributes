@@ -1,0 +1,5 @@
+# Keep Unix line endings so the scripts run in Git Bash and WSL on Windows,
+# even when git is set to convert line endings on checkout.
+*.sh  text eol=lf
+*.txt text eol=lf
+*.md  text eol=lf
