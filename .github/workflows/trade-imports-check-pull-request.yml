@@ -18,6 +18,10 @@ on:
         required: false
         type: boolean
         default: true
+      show-docker-logs:
+        required: false
+        type: boolean
+        default: true
       check-dockerfile:
         required: false
         type: boolean
@@ -77,7 +81,7 @@ jobs:
           docker compose up -d
           dotnet test --filter "Category=IntegrationTest"
       - name: Docker Compose Logs
-        if: always()
+        if: ${{ inputs.show-docker-logs == true }}
         run: |
           docker compose logs
       - name: Check Dockerfile Builds

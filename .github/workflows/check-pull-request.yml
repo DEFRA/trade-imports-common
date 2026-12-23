@@ -20,6 +20,7 @@ jobs:
       update-nuget-config: false
       run-unit-tests: false
       run-integration-tests: false
+      show-docker-logs: false
       check-dockerfile: false
       publish-nuget-packages: true
       trivy-check-working-dir: true
