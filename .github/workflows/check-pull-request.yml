@@ -23,6 +23,7 @@ jobs:
       check-dockerfile: false
       publish-nuget-packages: true
       trivy-check-working-dir: true
+    secrets: inherit
 
 #jobs:
 #  pr-validator:
