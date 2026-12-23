@@ -1,0 +1,19 @@
+name: Trade Imports Publish Hot Fix
+
+on:
+  workflow_call:
+    
+jobs:
+  build:
+    if: github.run_number != 1
+    name: Trade Imports CDP-build-hotfix-workflow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          fetch-depth: 0 # Depth 0 required for branch-based versioning
+      - name: Publish Hot Fix
+        uses: DEFRA/cdp-build-action/build-hotfix@e48f64a5c90fe53773bce0bd5d8195fbd19aae95 #v1.7.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
