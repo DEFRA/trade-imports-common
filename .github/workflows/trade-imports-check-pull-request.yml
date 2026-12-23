@@ -53,6 +53,7 @@ on:
 
 jobs:
   pr-validator:
+    name: Trade Imports Pull Request Checks
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write

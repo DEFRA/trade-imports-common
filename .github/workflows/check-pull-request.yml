@@ -12,7 +12,7 @@ on:
       - ready_for_review
 
 jobs:
-  trade-imports-pr-validator:
+  pr-validator:
     name: Run Pull Request Checks
     uses: ./.github/workflows/trade-imports-check-pull-request.yml
     with:
