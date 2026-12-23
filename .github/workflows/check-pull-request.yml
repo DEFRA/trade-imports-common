@@ -23,6 +23,7 @@ jobs:
       show-docker-logs: false
       check-dockerfile: false
       publish-nuget-packages: true
+      restore-on-nuget-pack: true
       trivy-check-working-dir: true
     secrets: inherit
 
