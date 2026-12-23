@@ -12,7 +12,7 @@ on:
       - ready_for_review
 
 jobs:
-  pr-validator:
+  check-pr:
     uses: ./.github/workflows/trade-imports-check-pull-request.yml
     with:
       app-name: 'trade-imports-common'
