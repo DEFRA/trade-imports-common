@@ -14,7 +14,7 @@ on:
 jobs:
   pr-validator:
     name: Run Pull Request Checks
-    uses: ./github/workflows/trade-imports-check-pull-request.yml@cdms-1858-common-workflows
+    uses: ./.github/workflows/trade-imports-check-pull-request.yml
     with:
       app-name: 'trade-imports-common'
       update-nuget-config: false
