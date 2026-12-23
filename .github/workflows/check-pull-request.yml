@@ -14,7 +14,7 @@ on:
 jobs:
   pr-validator:
     name: Run Pull Request Checks
-    uses: $/./github/workflows/trade-imports-check-pull-request.yml
+    uses: ./github/workflows/trade-imports-check-pull-request.yml
     with:
       app-name: 'trade-imports-common'
       update-nuget-config: false
@@ -23,8 +23,6 @@ jobs:
       check-dockerfile: false
       publish-nuget-packages: true
       trivy-check-working-dir: true
-    secrets:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 #jobs:
 #  pr-validator:
