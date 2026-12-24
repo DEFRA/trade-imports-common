@@ -14,7 +14,7 @@ on:
 jobs:
   pr-validator:
     name: Run Pull Request Checks
-    uses: DEFRA/trade-imports-common/.github/workflows/trade-imports-check-pull-request.yml@b47ba6728b2911e313cc0880fe12ebf128864142
+    uses: DEFRA/trade-imports-common/.github/workflows/trade-imports-check-pull-request.yml@f937205d1148a824ca23a2fd5e40261b286df10c
     with:
       app-name: 'trade-imports-common'
       update-nuget-config: false
