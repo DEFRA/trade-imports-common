@@ -97,7 +97,7 @@ jobs:
             --exit-code 1 \
             ${{ inputs.app-name }}:latest
       - name: Pack NuGets
-        if: ${{ github.actor != 'dependabot[bot]' && inputs.publish-nuget-packages == true && inputs.restore-on-nuget-pack == true }}
+        if: ${{ github.actor != 'dependabot[bot]' && inputs.publish-nuget-packages == true }}
         env:
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
           BUILD_NUMBER: ${{ github.run_number }}
