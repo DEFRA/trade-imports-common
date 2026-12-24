@@ -13,7 +13,7 @@ jobs:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
-          repository: DEFRA/trade-imports-common
+          repository: DEFRA/trade-imports-common@fb8ee9a3a32977dc8ecfd042b5a18e3089882402
           path: scripts
           ref: main
           sparse-checkout: |
