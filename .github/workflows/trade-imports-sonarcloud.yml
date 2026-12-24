@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       test-projects:
-        description: Space-separated test project names
+        description: Space-separated test project names inside the /tests folder of the calling repository
         required: true
         type: string
       use-defra-nuget:
