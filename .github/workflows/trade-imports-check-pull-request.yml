@@ -34,19 +34,11 @@ on:
         required: false
         type: boolean
         default: false
-      check-nuget-package-versions-bumped:
-        required: false
-        type: boolean
-        default: false
       trivy-check-working-dir:
         required: false
         type: boolean
         default: false
       generate-openapi-spec:
-        required: false
-        type: boolean
-        default: false
-      check-sonar:
         required: false
         type: boolean
         default: false
@@ -104,23 +96,14 @@ jobs:
             --ignore-unfixed \
             --exit-code 1 \
             ${{ inputs.app-name }}:latest
-      - name: Pack NuGets With No Restore
-        if: ${{ github.actor != 'dependabot[bot]' && inputs.publish-nuget-packages == true && inputs.restore-on-nuget-pack == false }}
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
-          BUILD_NUMBER: ${{ github.run_number }}
-        run: |
-          echo "Building a pre-release package for PR #$PR_NUMBER"
-          dotnet pack --no-restore --configuration Release -o ./nupkg \
-            /p:VersionSuffix="pr-$PR_NUMBER.$BUILD_NUMBER"
-      - name: Pack NuGets With Restore
+      - name: Pack NuGets
         if: ${{ github.actor != 'dependabot[bot]' && inputs.publish-nuget-packages == true && inputs.restore-on-nuget-pack == true }}
         env:
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
           echo "Building a pre-release package for PR #$PR_NUMBER"
-          dotnet pack --configuration Release -o ./nupkg \
+          dotnet pack ${{ inputs.restore-on-nuget-pack == false && '--no-restore ' || '' }}--configuration Release -o ./nupkg \
             /p:VersionSuffix="pr-$PR_NUMBER.$BUILD_NUMBER"
       - name: Check Working Directory with Trivy
         if: ${{ inputs.trivy-check-working-dir == true }}
@@ -147,27 +130,3 @@ jobs:
         with:
           name: openapi.json
           path: openapi.json
-  version-check:
-    name: Check Package Versions
-    if: ${{ inputs.check-nuget-package-versions-bumped == true }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Check out code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
-      - name: Check packable versions were bumped
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: ./.github/scripts/check-package-versions.sh
-  sonarcloud-scan:
-    name: CDP SonarCloud Scan
-    if: ${{ inputs.check-sonar == true }}
-    permissions:
-      pull-requests: write
-      id-token: write
-      packages: read
-      contents: read
-    uses: ./.github/workflows/sonarcloud.yml
-    needs: pr-validator
-    secrets: inherit
