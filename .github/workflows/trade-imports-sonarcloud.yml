@@ -2,7 +2,19 @@ name: Trade Imports CDP SonarCloud Scan
 
 on:
   workflow_call:
-    
+    inputs:
+      sonar-project-key:
+        required: true
+        type: string
+      test-projects:
+        description: Space-separated test project names
+        required: true
+        type: string
+      use-defra-nuget:
+        required: false
+        type: boolean
+        default: false
+
 jobs:
   sonarcloud-scan:
     name: Trade Imports CDP SonarCloud Scan
@@ -24,6 +36,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
           fetch-depth: 0
+      - name: Check out common scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          repository: DEFRA/trade-imports-common
+          ref: cdms-1858-common-workflows
+          path: .trade-imports-common
+          sparse-checkout: |
+            .github/scripts
       - name: Set up .NET 10.0
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 #v6.1.0
         with:
@@ -62,6 +82,8 @@ jobs:
       - name: Build and analyze
         if: github.actor != 'dependabot[bot]'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: .github/workflows/sonarscript.sh
+          SONAR_PROJECT_KEY: ${{ inputs.sonar-project-key }}
+          TEST_PROJECTS: ${{ inputs.test-projects }}
+          USE_DEFRA_NUGET: ${{ inputs.use-defra-nuget }}
+        run: .trade-imports-common/.github/scripts/sonar-scan.sh
