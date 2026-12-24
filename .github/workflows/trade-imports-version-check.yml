@@ -12,13 +12,15 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+      - name: Check out common scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
           repository: DEFRA/trade-imports-common
-          path: scripts
           ref: cdms-1858-common-workflows
+          path: .trade-imports-common
           sparse-checkout: |
             .github/scripts
       - name: Check packable versions were bumped
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: scripts/check-package-versions.sh
+        run: .trade-imports-common/.github/scripts/check-package-versions.sh
