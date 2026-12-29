@@ -26,6 +26,10 @@ on:
         required: false
         type: boolean
         default: true
+      save-image-for-journey-tests:
+        required: false
+        type: boolean
+        default: false
       publish-nuget-packages:
         required: false
         type: boolean
@@ -54,6 +58,8 @@ jobs:
       contents: read
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # NuGet.config expands this at restore time, so no token is ever written to disk
+      DEFRA_NUGET_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
@@ -88,6 +94,8 @@ jobs:
           file: ./Dockerfile
           push: false
           tags: ${{ inputs.app-name }}:latest
+          build-args: |
+            DEFRA_NUGET_PAT=${{ secrets.GITHUB_TOKEN }}
       - name: Check Docker Image with Trivy
         if: ${{ inputs.check-dockerfile == true }}
         run: |
@@ -96,6 +104,21 @@ jobs:
             --ignore-unfixed \
             --exit-code 1 \
             ${{ inputs.app-name }}:latest
+      # Tagged with the image name used by trade-gateway-local-environment so the journey tests pick it up
+      - name: Save image for journey tests
+        if: ${{ inputs.save-image-for-journey-tests == true }}
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          docker tag ${{ inputs.app-name }}:latest defradigital/${{ inputs.app-name }}:pr-$PR_NUMBER
+          docker save defradigital/${{ inputs.app-name }}:pr-$PR_NUMBER -o ${{ inputs.app-name }}.tar
+      - name: Upload image for journey tests
+        if: ${{ inputs.save-image-for-journey-tests == true }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
+        with:
+          name: ${{ inputs.app-name }}-image
+          path: ${{ inputs.app-name }}.tar
+          retention-days: 1
       - name: Pack NuGets
         if: ${{ github.actor != 'dependabot[bot]' && inputs.publish-nuget-packages == true }}
         env:
@@ -126,7 +149,7 @@ jobs:
         run: make generate-openapi-spec
       - name: Save OpenApi specification
         if: ${{ inputs.generate-openapi-spec == true }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: openapi.json
           path: openapi.json
