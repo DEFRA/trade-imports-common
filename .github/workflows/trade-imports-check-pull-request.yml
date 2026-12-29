@@ -51,11 +51,6 @@ jobs:
   pr-validator:
     name: Trade Imports Pull Request Checks
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-      id-token: write
-      packages: write
-      contents: read
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # NuGet.config expands this at restore time, so no token is ever written to disk

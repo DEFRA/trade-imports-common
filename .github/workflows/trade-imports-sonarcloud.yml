@@ -18,11 +18,6 @@ on:
 jobs:
   sonarcloud-scan:
     name: Trade Imports CDP SonarCloud Scan
-    permissions:
-      pull-requests: write
-      id-token: write
-      packages: read
-      contents: read
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
