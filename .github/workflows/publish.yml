@@ -18,39 +18,12 @@ env:
 jobs:
   build:
     name: CDP-build-workflow
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v6
-      - name: Setup dotnet
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 #v5
-        with:
-          dotnet-version: |
-            9.0
-      # - name: Run unit tests
-      #   run: |
-      #     dotnet test --filter "Category!=IntegrationTest"
-      # - name: Run integration tests
-      #   run: |
-      #     docker compose up -d
-      #     dotnet test --filter "Category=IntegrationTest"
-      # - name: Build and Publish
-      #   uses: DEFRA/cdp-build-action/build@5f3ba75f66a3ef96855322c137727ff996cc2995
-      #   with:
-      #     github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Pack NuGets
-        run: |
-          echo "Building a stable release package"
-          dotnet pack --configuration Release -o ./nupkg
-      - name: Publish NuGets
-        run: |
-          dotnet nuget push ./nupkg/*.nupkg \
-            --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
-            --api-key ${{ secrets.GITHUB_TOKEN }} \
-            --skip-duplicate
-     
-  # sonarcloud-scan:
-  #   name: CDP SonarCloud Scan
-  #   uses: ./.github/workflows/sonarcloud.yml
-  #   needs: build
-  #   secrets: inherit
+    uses: DEFRA/trade-imports-common/.github/workflows/trade-imports-publish.yml@cdms-1858-common-workflows #Update to main once Common PR merged
+    with:
+      update-nuget-config: false
+      run-unit-tests: false
+      run-integration-tests: false
+      build-and-publish: false
+      publish-nuget-packages: true
+      publish-openapi-spec: false
+    secrets: inherit

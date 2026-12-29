@@ -12,7 +12,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "github", "github", "{02EA68
 		.github\workflows\check-pull-request.yml = .github\workflows\check-pull-request.yml
 		.github\workflows\publish-hotfix.yml = .github\workflows\publish-hotfix.yml
 		.github\workflows\publish.yml = .github\workflows\publish.yml
-		.github\workflows\sonarcloud.yml = .github\workflows\sonarcloud.yml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{76A93979-0807-4E46-B9FE-DB6DBDFB0A04}"
