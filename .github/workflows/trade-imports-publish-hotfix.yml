@@ -2,7 +2,15 @@ name: Trade Imports Publish Hot Fix
 
 on:
   workflow_call:
-    
+    setup-dotnet:
+      required: false
+      type: boolean
+      default: false
+    update-nuget-config:
+      required: false
+      type: boolean
+      default: false
+
 jobs:
   build:
     if: github.run_number != 1
@@ -13,6 +21,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
           fetch-depth: 0 # Depth 0 required for branch-based versioning
+      - name: Setup dotnet
+        if: ${{ inputs.setup-dotnet == true }}
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 #v6.1.0
+        with:
+          dotnet-version: |
+            10.0
+      - name: Update NuGet.config
+        if: ${{ inputs.update-nuget-config == true }}
+        run: |
+          dotnet nuget remove source defra
+          dotnet nuget add source --username USERNAME --password ${{ env.GITHUB_TOKEN }} --store-password-in-clear-text --name defra "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" --configfile NuGet.config
       - name: Publish Hot Fix
         uses: DEFRA/cdp-build-action/build-hotfix@e48f64a5c90fe53773bce0bd5d8195fbd19aae95 #v1.7.0
         with:
